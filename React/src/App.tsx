@@ -1,4 +1,4 @@
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import DataGrid, {
   Editing, Column, Lookup, type DataGridTypes,
 } from 'devextreme-react/data-grid';
