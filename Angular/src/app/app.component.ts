@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { DataSource, ArrayStore } from 'devextreme-angular/common/data';
-import { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
+import { DxButtonModule } from 'devextreme-angular/ui/button';
+import { DxDataGridModule, type DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
+import { DxDropDownBoxModule } from 'devextreme-angular/ui/drop-down-box';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import dxDropDownBox from 'devextreme/ui/drop_down_box';
 import {
@@ -10,7 +12,7 @@ import { CityDropDownInfo, EditCellInfo } from './app.types';
 
 @Component({
   selector: 'app-root',
-  standalone: false,
+  imports: [DxButtonModule, DxDataGridModule, DxDropDownBoxModule],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   providers: [AppService],
@@ -31,7 +33,9 @@ export class AppComponent {
     ds: null,
   };
 
-  constructor(private readonly service: AppService) {
+  constructor() {
+    const service = inject(AppService);
+
     this.data = service.getEmployees();
     this.states = service.getStates();
     this.cities = service.getCities();
